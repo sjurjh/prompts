@@ -1,0 +1,32 @@
+Go through my Gmail inbox with Codex.
+
+Scope:
+Fetch unread Gmail messages from yesterday through now in my local timezone.
+Use this query:
+is:unread after:<yesterday YYYY/MM/DD> before:<tomorrow YYYY/MM/DD> -in:spam -in:trash
+
+For each email, inspect enough context to classify it accurately:
+- sender name and address
+- recipients
+- subject
+- timestamp
+- snippet and body when needed
+- thread id
+- attachment types, if any
+
+Do not classify from subject line alone. If the sender or intent is ambiguous, read the available body.
+
+Classify using this first-match-wins taxonomy:
+1. Needs Attention: security alerts, direct asks, urgent or time-sensitive items, RSVP requests, blockers.
+2. Payment / Finance: receipts, invoices, transactions, billing, statements.
+3. Meeting: calendar invites, scheduling, meeting notes, event reminders.
+4. FYI: useful informational mail that likely needs no response.
+5. Newsletter / Promotion: recurring marketing, product updates, shopping offers.
+6. Sales / Noise: cold outreach or low-value automated mail.
+
+Return a concise brief:
+- State the search scope and total count.
+- Show actionable buckets first.
+- For each shown email, include sender, subject, why it matters, and likely next action.
+- Suppress newsletters/promotions/sales from the main brief, but count them.
+- Do not send, archive, delete, label, or mark anything read unless I explicitly confirm.
